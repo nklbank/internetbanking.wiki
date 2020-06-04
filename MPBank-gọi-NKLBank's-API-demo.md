@@ -1,4 +1,3 @@
-# Cách kiểm tra NKL bank API (WebNC GK)
 Hướng dẫn cách kiểm tra API của NKL bank, sử dụng client mẫu là của MPBank
 
 ## Chuẩn bị 
