@@ -2,9 +2,29 @@
 
 ### Mục lục
 
-- [1. Phân hệ customer](#1-phân-hệ-customer) - [1.1 Đăng nhập](#11-Đăng-nhập) - [1.0 Xem thông tin cá nhân](#10-xem-thông-tin-cá-nhân) - [1.2 Liệt kê danh sách tài khoản của người dùng](#12-liệt-kê-danh-sách-tài-khoản-của-người-dùng) - [1.3 Thiết lập danh sách người nhận](#13-thiết-lập-danh-sách-người-nhận) - [1.4 Chuyển khoản](#14-chuyển-khoản) - [1.4.1 Chuyển khoản nội bộ](#141-chuyển-khoản-nội-bộ) - [1.4.2 Chuyển khoản liên ngân hàng](#142-chuyển-khoản-liên-ngân-hàng) - [1.5 Quản lý nhắc nợ](#15-quản-lý-nhắc-nợ) - [1.5.1 Tạo nhắc nợ](#151-tạo-nhắc-nợ) - [1.5.2 Xem danh sách nợ](#152-xem-danh-sách-nợ) - [1.5.3 Huỷ nhắc nợ](#153-huỷ-nhắc-nợ) - [1.5.4 Thanh toán nhắc nợ](#154-thanh-toán-nhắc-nợ) - [1.6 Xem lịch sử giao dịch của 1 tài khoản](#16-xem-lịch-sử-giao-dịch-của-1-tài-khoản) - [1.7 Đổi mật khẩu](#17-đổi-mật-khẩu) - [1.8 Quên mật khẩu](#18-quên-mật-khẩu)
-- [2. Phân hệ employee](#2-phân-hệ-employee) - [2.1 Tạo tài khoản khách hàng](#21-tạo-tài-khoản-khách-hàng) - [2.2 Nạp tiền vào 1 tài-khoản bất kỳ](#22-nạp-tiền-vào-1-tài-khoản-bất-kỳ) - [2.3 Xem lịch sử giao dịch của 1 tài khoản khách hàng](#23-xem-lịch-sử-giao-dịch-của-1-tài-khoản-khách-hàng)
-- [4. Phân hệ quản trị viên - administrator](#4-phân-hệ-quản-trị-viên---administrator) - [4.1 Quản lý danh sách nhân viên](#41-quản-lý-danh-sách-nhân-viên) - [4.2 Xem danh sách giao dịch trong tháng với các ngân hàng khác](#42-xem-danh-sách-giao-dịch-trong-tháng-với-các-ngân-hàng-khác)
+- [1. Phân hệ customer](#1-phân-hệ-customer) 
+    -   [1.1 Đăng nhập](#11-Đăng-nhập) 
+    - [1.0 Xem thông tin cá nhân](#10-xem-thông-tin-cá-nhân) 
+    - [1.2 Liệt kê danh sách tài khoản của người dùng](#12-liệt-kê-danh-sách-tài-khoản-của-người-dùng) 
+    - [1.3 Thiết lập danh sách người nhận](#13-thiết-lập-danh-sách-người-nhận) 
+    - [1.4 Chuyển khoản](#14-chuyển-khoản) 
+        - [1.4.1 Chuyển khoản nội bộ](#141-chuyển-khoản-nội-bộ) 
+        - [1.4.2 Chuyển khoản liên ngân hàng](#142-chuyển-khoản-liên-ngân-hàng) 
+    - [1.5 Quản lý nhắc nợ](#15-quản-lý-nhắc-nợ) 
+        - [1.5.1 Tạo nhắc nợ](#151-tạo-nhắc-nợ) 
+        - [1.5.2 Xem danh sách nợ](#152-xem-danh-sách-nợ) 
+        - [1.5.3 Huỷ nhắc nợ](#153-huỷ-nhắc-nợ) 
+        - [1.5.4 Thanh toán nhắc nợ](#154-thanh-toán-nhắc-nợ) 
+    - [1.6 Xem lịch sử giao dịch của 1 tài khoản](#16-xem-lịch-sử-giao-dịch-của-1-tài-khoản) 
+    - [1.7 Đổi mật khẩu](#17-đổi-mật-khẩu) 
+    - [1.8 Quên mật khẩu](#18-quên-mật-khẩu)
+- [2. Phân hệ employee](#2-phân-hệ-employee) 
+    - [2.1 Tạo tài khoản khách hàng](#21-tạo-tài-khoản-khách-hàng) 
+    - [2.2 Nạp tiền vào 1 tài-khoản bất kỳ](#22-nạp-tiền-vào-1-tài-khoản-bất-kỳ) 
+    - [2.3 Xem lịch sử giao dịch của 1 tài khoản khách hàng](#23-xem-lịch-sử-giao-dịch-của-1-tài-khoản-khách-hàng)
+- [4. Phân hệ quản trị viên - administrator](#4-phân-hệ-quản-trị-viên---administrator) 
+    - [4.1 Quản lý danh sách nhân viên](#41-quản-lý-danh-sách-nhân-viên) 
+    - [4.2 Xem danh sách giao dịch trong tháng với các ngân hàng khác](#42-xem-danh-sách-giao-dịch-trong-tháng-với-các-ngân-hàng-khác)
 
 ## 1. Phân hệ customer
 
