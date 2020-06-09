@@ -1,5 +1,5 @@
 # Mục lục
-- [1. Lấy danh sách người nhận](#lay-danh-sach-nguoi-nhan)
+- [1. Lấy danh sách người nhận](#1-Lấy-danh-sách-người-nhận)
 
 
 ***
