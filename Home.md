@@ -269,7 +269,14 @@ req.headers["x-access-token"] = accessToken;
 }
 ```
 
-
+**response**
+```js
+res.status(403).json({ msg: "Account balance not enough" });
+res.status(403).json({ msg: "Receiver account not found" });
+res.status(200).json({
+    msg: `Transfer money succeed. Transaction stored at transaction_id = ${transaction_id}`,
+  });
+```
 
 ### 1.5 Quản lý nhắc nợ
 
