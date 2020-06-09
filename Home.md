@@ -216,7 +216,60 @@ res.status(403).json({"msg":"Not found such beneficiary account"});
 
 #### 1.4.1 Chuyển khoản nội bộ
 
+POST - http://localhost:3000/api/customer/intrabank-transfer-money
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**req.body**
+```json
+{
+    "depositor": "75675",
+    "receiver": "69324",
+    "amount": 20000,
+    "note": "pay debt",
+    "charge_include": false
+}
+```
+**response**
+```js
+res.status(403).json({ msg: "Account balance not enough" });
+res.status(403).json({ msg: "Receiver account not found" });
+res.status(200).json({
+    msg: `Transfer money succeed. Transaction stored at transaction_id = ${transaction_id}`,
+  });
+```
 #### 1.4.2 Chuyển khoản liên ngân hàng
+
+
+```
+⚠ Lỗi chuyển khoản mpbank: "Not found such account"
+```
+
+POST - http://localhost:3000/api/customer/interbank-transfer-money
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**req.body**:
+```json
+{
+    "depositor": "28349", 
+    "receiver": "00051027",
+    "amount": 20000,
+    "note": "pay debt",
+    "charge_include": false,  //depositor không chẹo trả phí
+    "partner_bank": "s2qbank"
+}
+```
+
+
 
 ### 1.5 Quản lý nhắc nợ
 
