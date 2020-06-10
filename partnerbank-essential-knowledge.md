@@ -1,8 +1,8 @@
 # Tài liệu cần thiết cho ngân hàng liên kết
 
-## 1. Response from API
+### 1. Response from API
 
-### **response (error)**
+#### **response (error)**
 
 ```js
 // Nếu request quá hạn (2 phút) - bạn không cần quá bận tâm
@@ -28,7 +28,7 @@ res.status(401).json({ msg: "Signature could not be verified" });
 // "Cannot destructure property 'secret_key' of 'rows[0]' as it is undefined."
 ```
 
-### **response (succeed)**
+#### **response (succeed)**
 
 ```js
 // transaction_type = "?" -> truy vấn thông tin tài khoản
@@ -82,7 +82,7 @@ Ví dụ
 }
 ```
 
-## 2. Tài khoản mẫu để kiểm tra
+### 2. Tài khoản mẫu để kiểm tra
 
 | account_number | username  |
 | -------------- | --------- |
