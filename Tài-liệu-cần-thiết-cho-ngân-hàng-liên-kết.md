@@ -1,5 +1,3 @@
-# Tài liệu cần thiết cho ngân hàng liên kết
-
 ### 1. Response from API
 
 #### **response (error)**
