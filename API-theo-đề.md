@@ -289,6 +289,66 @@ res.status(200).json({
 #### 1.5.4 Thanh toán nhắc nợ
 
 ### 1.6 Xem lịch sử giao dịch của 1 tài khoản
+#### 1.6.1 Giao dịch chuyển tiền
+GET- http://localhost:3000/api/customer/transactions/transfer
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**req.body**
+```json
+{
+   "account_number": 75675
+}
+```
+**response**
+```js
+[
+    {
+        "id": 1,
+        "depositor": "75675",
+        "receiver": "69324",
+        "partner_bank": null,
+        "amount": "20000",
+        "note": "pay debt, thanks",
+        "charge_include": 0
+    },
+..
+]
+```
+#### 1.6.2 Giao dịch nhận tiền
+GET- http://localhost:3000/api/customer/transactions/receiver
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**req.body**
+```json
+{
+   "account_number": 69324
+}
+```
+**response**
+```js
+[
+    {
+        "id": 1,
+        "depositor": "75675",
+        "receiver": "69324",
+        "partner_bank": null,
+        "amount": "20000",
+        "note": "pay debt, thanks",
+        "charge_include": 0
+    },
+..
+]
+```
 
 ### 1.7 Đổi mật khẩu
 
