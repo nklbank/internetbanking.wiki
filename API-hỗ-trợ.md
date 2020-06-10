@@ -4,7 +4,7 @@
 
 ***
 ### 1. Lấy danh sách người nhận
-GET - http://localhost:3000/api/customer/beneficiarys
+GET - http://localhost:3000/api/customer/beneficiaries
 
 **req.headers**:
 
