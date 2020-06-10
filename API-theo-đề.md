@@ -1,0 +1,397 @@
+Đây là danh sách API
+
+### Mục lục
+
+- [1. Phân hệ customer](#1-phân-hệ-customer) 
+    -   [1.1 Đăng nhập](#11-Đăng-nhập) 
+    - [1.0 Xem thông tin cá nhân](#10-xem-thông-tin-cá-nhân) 
+    - [1.2 Liệt kê danh sách tài khoản của người dùng](#12-liệt-kê-danh-sách-tài-khoản-của-người-dùng) 
+    - [1.3 Thiết lập danh sách người nhận](#13-thiết-lập-danh-sách-người-nhận) 
+    - [1.4 Chuyển khoản](#14-chuyển-khoản) 
+        - [1.4.1 Chuyển khoản nội bộ](#141-chuyển-khoản-nội-bộ) 
+        - [1.4.2 Chuyển khoản liên ngân hàng](#142-chuyển-khoản-liên-ngân-hàng) 
+    - [1.5 Quản lý nhắc nợ](#15-quản-lý-nhắc-nợ) 
+        - [1.5.1 Tạo nhắc nợ](#151-tạo-nhắc-nợ) 
+        - [1.5.2 Xem danh sách nợ](#152-xem-danh-sách-nợ) 
+        - [1.5.3 Huỷ nhắc nợ](#153-huỷ-nhắc-nợ) 
+        - [1.5.4 Thanh toán nhắc nợ](#154-thanh-toán-nhắc-nợ) 
+    - [1.6 Xem lịch sử giao dịch của 1 tài khoản](#16-xem-lịch-sử-giao-dịch-của-1-tài-khoản) 
+    - [1.7 Đổi mật khẩu](#17-đổi-mật-khẩu) 
+    - [1.8 Quên mật khẩu](#18-quên-mật-khẩu)
+- [2. Phân hệ employee](#2-phân-hệ-employee) 
+    - [2.1 Tạo tài khoản khách hàng](#21-tạo-tài-khoản-khách-hàng) 
+    - [2.2 Nạp tiền vào 1 tài-khoản bất kỳ](#22-nạp-tiền-vào-1-tài-khoản-bất-kỳ) 
+    - [2.3 Xem lịch sử giao dịch của 1 tài khoản khách hàng](#23-xem-lịch-sử-giao-dịch-của-1-tài-khoản-khách-hàng)
+- [4. Phân hệ quản trị viên - administrator](#4-phân-hệ-quản-trị-viên---administrator) 
+    - [4.1 Quản lý danh sách nhân viên](#41-quản-lý-danh-sách-nhân-viên) 
+    - [4.2 Xem danh sách giao dịch trong tháng với các ngân hàng khác](#42-xem-danh-sách-giao-dịch-trong-tháng-với-các-ngân-hàng-khác)
+
+## 1. Phân hệ customer
+
+### 1.1 Đăng nhập
+
+POST - http://localhost:3000/api/auth
+
+**req.headers**: none
+
+**req.body**:
+
+```js
+const { username, password } = req.body;
+```
+
+**response (succeed)**
+
+```js
+res.status(200).json({ accessToken, refreshToken });
+```
+
+Ví dụ
+
+```json
+{
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im5nYW5raGFuaCIsImlhdCI6MTU5MTYwOTkxNCwiZXhwIjoxNTkxNjEwNTE0fQ.0qErq3xIwbWKXWn_Dl7ueowfpN51VNr0YyipXIfI4aY",
+  "refreshToken": "hZ5PahVJp2gOL4sV3Aoh5A24k6qGRF51yMGDovFA5pp9ZKT1ImlASS3mqEemQEg56xx7yWix8IeHAGqY"
+}
+```
+
+**response (fail)**
+
+```js
+res.status(403).send("Wrong username.");
+res.status(403).send("Wrong password.");
+res.status(401).send(error.message); // lỗi trong quá trình query
+```
+
+### 1.0 Xem thông tin cá nhân
+
+GET - http://localhost:3000/api/customer/
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+Ví dụ
+
+```json
+"x-access-token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im5nYW5raGFuaCIsImlhdCI6MTU5MTYwOTkxNCwiZXhwIjoxNTkxNjEwNTE0fQ.0qErq3xIwbWKXWn_Dl7ueowfpN51VNr0YyipXIfI4aY"
+```
+
+**response (succeed)**
+
+```js
+res.status(200).json({ username, password, fullname, email });
+```
+
+Ví dụ
+
+```json
+{
+  "username": "ngankhanh",
+  "password": "$2a$08$Y7ByEvhbQBt4LsO/95znouhmE..W3C0rb7kG0Dua2a5HhxTBvtGbS",
+  "fullname": "NGUYEN THI NGAN KHANH",
+  "email": "ngankhanh98@hcmus.com"
+}
+```
+
+### 1.2 Liệt kê danh sách tài khoản của người dùng
+
+GET - http://localhost:3000/api/customer/accounts
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+Ví dụ
+
+```json
+"x-access-token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im5nYW5raGFuaCIsImlhdCI6MTU5MTYwOTkxNCwiZXhwIjoxNTkxNjEwNTE0fQ.0qErq3xIwbWKXWn_Dl7ueowfpN51VNr0YyipXIfI4aY"
+```
+
+**response (succeed)**
+
+```js
+res
+  .status(200)
+  .json({
+    account_number,
+    account_balance,
+    type,
+    customer_username,
+    close_date,
+    open_date,
+  });
+```
+
+Ví dụ
+
+```json
+[
+  {
+    "account_number": "69324",
+    "account_balance": "20000",
+    "type": {
+      "type": "Buffer",
+      "data": [0]
+    },
+    "customer_username": "ngankhanh",
+    "open_date": "0000-00-00 00:00:00",
+    "close_date": "0000-00-00 00:00:00"
+  }
+]
+```
+
+**response (fail)**
+
+```js
+res.status(401).json(error);
+```
+
+### 1.3 Thiết lập danh sách người nhận
+
+POST - http://localhost:3000/api/customer/add-beneficiary
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+Ví dụ
+
+```json
+"x-access-token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im5nYW5raGFuaCIsImlhdCI6MTU5MTYwOTkxNCwiZXhwIjoxNTkxNjEwNTE0fQ.0qErq3xIwbWKXWn_Dl7ueowfpN51VNr0YyipXIfI4aY"
+```
+
+**req.body**
+
+```js
+const { account_number, name, bank } = req.body;
+// name: optional, không nhập thì hệ thống từ tìm
+// bank: (null, 'mpbank', 's2qbank')
+```
+Ví dụ
+```json
+{
+	"account_number": "00051027",
+	"bank":"s2qbank",
+	"name": "USER 2"
+}
+```
+
+
+**response (succeed)**
+
+```js
+res.status(200).json(ret);
+```
+
+Ví dụ
+
+```json
+{
+  "fieldCount": 0,
+  "affectedRows": 1,
+  "insertId": 0,
+  "serverStatus": 2,
+  "warningCount": 0,
+  "message": "",
+  "protocol41": true,
+  "changedRows": 0
+}
+```
+
+**response (fail)**
+
+```js
+res.status(401).json(error);
+res.status(403).json({"msg":"Not found such beneficiary account"});
+```
+
+### 1.4 Chuyển khoản
+
+#### 1.4.1 Chuyển khoản nội bộ
+
+POST - http://localhost:3000/api/customer/intrabank-transfer-money
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**req.body**
+```json
+{
+    "depositor": "75675",
+    "receiver": "69324",
+    "amount": 20000,
+    "note": "pay debt",
+    "charge_include": false
+}
+```
+**response**
+```js
+res.status(403).json({ msg: "Account balance not enough" });
+res.status(403).json({ msg: "Receiver account not found" });
+res.status(200).json({
+    msg: `Transfer money succeed. Transaction stored at transaction_id = ${transaction_id}`,
+  });
+```
+#### 1.4.2 Chuyển khoản liên ngân hàng
+
+
+```
+⚠ Lỗi chuyển khoản mpbank: "Not found such account"
+```
+
+POST - http://localhost:3000/api/customer/interbank-transfer-money
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**req.body**:
+```json
+{
+    "depositor": "28349", 
+    "receiver": "00051027",
+    "amount": 20000,
+    "note": "pay debt",
+    "charge_include": false,  //depositor không chẹo trả phí
+    "partner_bank": "s2qbank"
+}
+```
+
+**response**
+```js
+res.status(403).json({ msg: "Account balance not enough" });
+res.status(403).json({ msg: "Receiver account not found" });
+res.status(200).json({
+    msg: `Transfer money succeed. Transaction stored at transaction_id = ${transaction_id}`,
+  });
+```
+
+### 1.5 Quản lý nhắc nợ
+
+#### 1.5.1 Tạo nhắc nợ
+
+#### 1.5.2 Xem danh sách nợ
+
+#### 1.5.3 Huỷ nhắc nợ
+
+#### 1.5.4 Thanh toán nhắc nợ
+
+### 1.6 Xem lịch sử giao dịch của 1 tài khoản
+#### 1.6.1 Giao dịch chuyển tiền
+GET- http://localhost:3000/api/customer/transactions/transfer
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**req.body**
+```json
+{
+   "account_number": 75675
+}
+```
+**response**
+```js
+[
+    {
+        "id": 1,
+        "depositor": "75675",
+        "receiver": "69324",
+        "partner_bank": null,
+        "amount": "20000",
+        "note": "pay debt, thanks",
+        "charge_include": 0
+    },
+..
+]
+```
+#### 1.6.2 Giao dịch nhận tiền
+GET- http://localhost:3000/api/customer/transactions/receiver
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**req.body**
+```json
+{
+   "account_number": 69324
+}
+```
+**response**
+```js
+[
+    {
+        "id": 1,
+        "depositor": "75675",
+        "receiver": "69324",
+        "partner_bank": null,
+        "amount": "20000",
+        "note": "pay debt, thanks",
+        "charge_include": 0
+    },
+..
+]
+```
+
+### 1.7 Đổi mật khẩu
+PUT- http://localhost:3000/api/customer/passwords/ibanking
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**req.body**
+```json
+{
+   "oldPassword": "admin",
+    "newPassword": "notadmin",
+}
+```
+**response**
+```js
+   {
+    "fieldCount": 0,
+    "affectedRows": 1,
+    "insertId": 0,
+    "serverStatus": 2,
+    "warningCount": 0,
+    "message": "(Rows matched: 1  Changed: 1  Warnings: 0",
+    "protocol41": true,
+    "changedRows": 1
+}
+
+```
+### 1.8 Quên mật khẩu
+
+## 2. Phân hệ employee
+
+### 2.1 Tạo tài khoản khách hàng
+
+### 2.2 Nạp tiền vào 1 tài-khoản bất kỳ
+
+### 2.3 Xem lịch sử giao dịch của 1 tài khoản khách hàng
+
+## 4. Phân hệ quản trị viên - administrator
+
+### 4.1 Quản lý danh sách nhân viên
+
+### 4.2 Xem danh sách giao dịch trong tháng với các ngân hàng khác
