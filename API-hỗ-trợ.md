@@ -1,9 +1,11 @@
 # Mục lục
+
 - [1. Lấy danh sách người nhận](#1-Lấy-danh-sách-người-nhận)
 
+---
 
-***
 ### 1. Lấy danh sách người nhận
+
 GET - http://localhost:3000/api/customer/beneficiaries
 
 **req.headers**:
@@ -22,17 +24,19 @@ Ví dụ
 
 ```json
 [
-    {
-        "customer_username": "ngankhanh",
-        "beneficiary_account": "00051027",
-        "beneficiary_name": "USER 2",
-        "partner_bank": "s2qbank"
-    },
-    {
-        "customer_username": "ngankhanh",
-        "beneficiary_account": "12345",
-        "beneficiary_name": "luu",
-        "partner_bank": null
-    }
+  {
+    "customer_username": "ngankhanh",
+    "beneficiary_account": "00051027",
+    "beneficiary_name": "USER 2",
+    "partner_bank": "s2qbank",
+    "key": 1
+  },
+  {
+    "customer_username": "ngankhanh",
+    "beneficiary_account": "12345",
+    "beneficiary_name": "luu",
+    "partner_bank": null,
+    "key": 2
+  }
 ]
 ```

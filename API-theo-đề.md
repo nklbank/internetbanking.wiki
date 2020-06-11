@@ -97,7 +97,7 @@ Ví dụ
 ```
 
 ### 1.2 Liệt kê danh sách tài khoản của người dùng
-
+#### 1.2.1 Liệt kê tất cả mọi loại tài khoản
 GET - http://localhost:3000/api/customer/accounts
 
 **req.headers**:
@@ -134,10 +134,7 @@ Ví dụ
   {
     "account_number": "69324",
     "account_balance": "20000",
-    "type": {
-      "type": "Buffer",
-      "data": [0]
-    },
+    "type": 1,
     "customer_username": "ngankhanh",
     "open_date": "0000-00-00 00:00:00",
     "close_date": "0000-00-00 00:00:00"
@@ -150,7 +147,73 @@ Ví dụ
 ```js
 res.status(401).json(error);
 ```
+#### 1.2.2 Liệt kê tài khoản theo loại tài khoản
+GET - http://localhost:3000/api/customer/accounts/:type
+(type = 0 || type =1)
 
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+Ví dụ
+
+```json
+"x-access-token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im5nYW5raGFuaCIsImlhdCI6MTU5MTYwOTkxNCwiZXhwIjoxNTkxNjEwNTE0fQ.0qErq3xIwbWKXWn_Dl7ueowfpN51VNr0YyipXIfI4aY"
+```
+
+**response (succeed)**
+
+```js
+res
+  .status(200)
+  .json({
+    account_number,
+    account_balance,
+    type,
+    customer_username,
+    close_date,
+    open_date,
+  });
+```
+
+Ví dụ
+
+```json
+[
+    {
+        "account_number": "23424",
+        "account_balance": "9654",
+        "type": 1,
+        "customer_username": "ngankhanh",
+        "open_date": "0000-00-00 00:00:00",
+        "close_date": "0000-00-00 00:00:00"
+    },
+    {
+        "account_number": "65635",
+        "account_balance": "20394",
+        "type": 1,
+        "customer_username": "ngankhanh",
+        "open_date": "0000-00-00 00:00:00",
+        "close_date": "0000-00-00 00:00:00"
+    },
+    {
+        "account_number": "69324",
+        "account_balance": "120000",
+        "type": 1,
+        "customer_username": "ngankhanh",
+        "open_date": "0000-00-00 00:00:00",
+        "close_date": "0000-00-00 00:00:00"
+    }
+]
+```
+
+**response (fail)**
+
+```js
+res.status(401).json(error);
+```
 ### 1.3 Thiết lập danh sách người nhận
 
 POST - http://localhost:3000/api/customer/add-beneficiary
