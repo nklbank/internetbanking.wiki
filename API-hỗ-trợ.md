@@ -44,7 +44,7 @@ Ví dụ
 
 ### 2. Xóa/sửa danh sách người nhận
 
-GET - http://localhost:3000/api/customer/update-beneficiary
+POST - http://localhost:3000/api/customer/update-beneficiary
 
 **req.body**
 
