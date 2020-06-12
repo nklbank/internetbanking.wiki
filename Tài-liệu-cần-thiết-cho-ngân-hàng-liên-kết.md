@@ -1,8 +1,8 @@
-## ⚠ Update
+### ⚠ Update
 
-### ⚒ [Response vấn tin tài khoản](#response-succeed)
+#### ⚒ [Response vấn tin tài khoản](#response-succeed)
 
-#### Cũ
+##### Cũ
 
 ```json
 {
@@ -16,7 +16,7 @@
 }
 ```
 
-#### Mới
+##### Mới
 
 ```json
 {
@@ -27,13 +27,13 @@
 }
 ```
 
-### ⚒ API chuyển tiền NKLBank
+#### ⚒ API chuyển tiền NKLBank
 
-#### 1. transaction_type = '-' không còn khả dụng.
+##### 1. transaction_type = '-' không còn khả dụng.
 
 Chỉ còn `transaction_type = '+'` để chuyển tiền và `transaction_type = '?'` vấn tin tài khoản.
 
-#### 2. Gửi thêm `note`, `charge_include` trong axios.post(data)
+##### 2. Gửi thêm `note`, `charge_include` trong axios.post(data)
 
 Ví dụ:
 
@@ -72,6 +72,8 @@ await axios.post(url, { data, signed_data }, headers).then().catch();
 
 ```
 
+
+***
 ### 1. Response from API
 
 #### **response (error)**
