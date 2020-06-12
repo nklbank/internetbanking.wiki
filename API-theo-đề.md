@@ -308,9 +308,6 @@ res.status(200).json({
 #### 1.4.2 Chuyển khoản liên ngân hàng
 
 
-```
-⚠ Lỗi chuyển khoản mpbank: "Not found such account"
-```
 
 POST - http://localhost:3000/api/customer/interbank-transfer-money
 
