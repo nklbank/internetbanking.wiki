@@ -1,3 +1,77 @@
+## ⚠ Update
+
+### ⚒ [Response vấn tin tài khoản](#response-succeed)
+
+#### Cũ
+
+```json
+{
+  "fullname": "luu",
+  "email": "hlluu@gmail.com",
+  "account_number": "12345",
+  "type": {
+    "type": "Buffer",
+    "data": [1]
+  }
+}
+```
+
+#### Mới
+
+```json
+{
+  "fullname": "luu",
+  "email": "hlluu@gmail.com",
+  "account_number": "12345",
+  "type": 1
+}
+```
+
+### ⚒ API chuyển tiền NKLBank
+
+#### 1. transaction_type = '-' không còn khả dụng.
+
+Chỉ còn `transaction_type = '+'` để chuyển tiền và `transaction_type = '?'` vấn tin tài khoản.
+
+#### 2. Gửi thêm `note`, `charge_include` trong axios.post(data)
+
+Ví dụ:
+
+```js
+// trước đây bạn có
+const data = {
+  transaction_type: "+",
+  source_account:"",
+  target_account:"",
+  amount_money:,
+};
+
+await axios.post(url, { data, signed_data }, headers).then().catch();
+
+// bây giờ bạn thêm note, charge_include vào data thế này
+const data = {
+  transaction_type: "+",
+  source_account:"",
+  target_account:"",
+  amount_money:,
+  note: "thanks for helping me out",
+  charge_include: true,
+};
+
+await axios.post(url, { data, signed_data }, headers).then().catch();
+
+// charge_include: phí trong, người chuyển trả phí. Phí được trả cho ngân hàng thực hiện giao dịch.
+
+// amount_money: số tiền thực target_account (của nklbank) nhận được. Chắc bạn nên xử lý `amount_money` trước:
+// if(charge_include) target_account+=amount_money
+// else amount_money-=your fee, target_account+=amount_money
+
+// NKL nhận được `data` sẽ cộng một cục tiền cho `target_account`, không trừ phí gì cả. Vì ngân hàng nào trừ phí, ngân hàng đó hưởng tiền phí. 
+// charge_include: để mark cho vui thôi chứ vô dụng bên nklbank : ))
+
+
+```
+
 ### 1. Response from API
 
 #### **response (error)**
@@ -41,10 +115,7 @@ Ví dụ
   "fullname": "luu",
   "email": "hlluu@gmail.com",
   "account_number": "12345",
-  "type": {
-    "type": "Buffer",
-    "data": [1]
-  }
+  "type": 1
 }
 ```
 
@@ -90,14 +161,13 @@ Ví dụ
 | 82729          | admin     |
 | 97433          | admin     |
 
-
-
-
 # Phụ lục
+
 ### S2QBank sample accounts
+
 | account_number |
-|------------|
-| 1592951381 |
-| 1596891106 |
-| 1601982442 |
-| 1592399787 |
+| -------------- |
+| 1592951381     |
+| 1596891106     |
+| 1601982442     |
+| 1592399787     |
