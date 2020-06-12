@@ -1,6 +1,7 @@
 # Mục lục
 
 - [1. Lấy danh sách người nhận](#1-Lấy-danh-sách-người-nhận)
+- [2. Xóa/sửa danh sách người nhận](#1-Xóa-sửa-danh-sách-người-nhận)
 
 ---
 
@@ -39,4 +40,40 @@ Ví dụ
     "key": 2
   }
 ]
+```
+
+### 2. Xóa/sửa danh sách người nhận
+
+GET - http://localhost:3000/api/customer/update-beneficiary
+
+**req.body**
+
+```json
+{
+  "array": [
+    {
+      "beneficiary_account": "97433",
+      "type": "del"
+    },
+    {
+      "beneficiary_account": "75675",
+      "new_name": "HOANG LUU",
+      "type": "update"
+    },
+    {
+      "beneficiary_account": "159167952513",
+      "type": "update",
+      "new_name": "Linh best friend"
+    }
+  ]
+}
+```
+
+**response**
+
+```js
+// if succeed
+res.status(200).json({ msg: "Changes saved" });
+// if error
+res.status(401).json(error);
 ```
