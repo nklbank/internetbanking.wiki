@@ -1,7 +1,7 @@
 # Mục lục
 
 - [1. Lấy danh sách người nhận](#1-Lấy-danh-sách-người-nhận)
-- [2. Xóa/sửa danh sách người nhận](#1-Xóa-sửa-danh-sách-người-nhận)
+- [2. Xóa/sửa danh sách người nhận](#1-xóasửa-danh-sách-người-nhận)
 
 ---
 
