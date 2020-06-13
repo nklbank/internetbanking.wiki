@@ -305,6 +305,31 @@ res.status(200).json({
     msg: `Transfer money succeed. Transaction stored at transaction_id = ${transaction_id}`,
   });
 ```
+
+##### 1.4.1.1 Gửi otp đến email của user đã đăng kí
+GET - http://localhost:3000/api/auth/otp
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+##### 1.4.1.1 Xác thực OTP
+POST - http://localhost:3000/api/auth/otp
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+**req.body**:
+```json
+{
+    "OTP": "13123"
+}
+```
+
 #### 1.4.2 Chuyển khoản liên ngân hàng
 
 
