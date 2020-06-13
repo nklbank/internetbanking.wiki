@@ -1,10 +1,14 @@
 # Mục lục
 
-- [1. Lấy danh sách người nhận](#1-Lấy-danh-sách-người-nhận)
-- [2. Xóa/sửa danh sách người nhận](#2-xóasửa-danh-sách-người-nhận)
+- [Customer](#Customer)
+  - [1. Lấy danh sách người nhận](#1-Lấy-danh-sách-người-nhận)
+  - [2. Xóa/sửa danh sách người nhận](#2-xóasửa-danh-sách-người-nhận)
 
+- [Employee](#Employee)
+  - [1. Thêm account mới cho customer cũ](#1-Thêm-account-mới-cho-customer-cũ)
 ---
 
+## Customer
 ### 1. Lấy danh sách người nhận
 
 GET - http://localhost:3000/api/customer/beneficiaries
@@ -76,4 +80,31 @@ POST - http://localhost:3000/api/customer/update-beneficiary
 res.status(200).json({ msg: "Changes saved" });
 // if error
 res.status(401).json(error);
+```
+
+
+## Employee
+### 1. Thêm account mới cho customer cũ
+POST - api/employee/add-account
+
+**req.body**
+```json
+{
+    "account_number": "73453",
+    "type": 1,
+    "customer_username": "luu"
+}
+```
+**response (success)**
+```json
+{
+    "fieldCount": 0,
+    "affectedRows": 1,
+    "insertId": 0,
+    "serverStatus": 2,
+    "warningCount": 2,
+    "message": "",
+    "protocol41": true,
+    "changedRows": 0
+}
 ```
