@@ -320,24 +320,35 @@ req.headers["x-access-token"] = accessToken;
 **req.body**:
 ```json
 {
-    "depositor": "28349", 
-    "receiver": "00051027",
+    "depositor": "28349",
+    "receiver": "1592399787",
     "amount": 20000,
-    "note": "pay debt",
-    "charge_include": false,  //depositor không chẹo trả phí
+    "note": "thanks for helping me out",
+    "charge_include": true,
     "partner_bank": "s2qbank"
 }
 ```
 
-**response**
+**response (error)**
 ```js
 res.status(403).json({ msg: "Account balance not enough" });
 res.status(403).json({ msg: "Receiver account not found" });
-res.status(200).json({
-    msg: `Transfer money succeed. Transaction stored at transaction_id = ${transaction_id}`,
-  });
 ```
 
+**response (success)**
+```json
+{
+    "transaction_id": 123,
+    "depositor": "28349",
+    "receiver": "1592399787",
+    "amount": 20000,
+    "net_receiving": 20000,
+    "note": "thanks for helping me out",
+    "partner_bank": "s2qbank",
+    "charge_include": true,
+    "fee": 4000
+}
+```
 ### 1.5 Quản lý nhắc nợ
 
 #### 1.5.1 Tạo nhắc nợ
