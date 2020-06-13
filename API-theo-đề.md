@@ -378,6 +378,37 @@ res.status(403).json({ msg: "Receiver account not found" });
 
 #### 1.5.1 Tạo nhắc nợ
 
+POST - api/customer/debts
+
+**req.headers**
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**req.body**
+```json
+{
+    "creditor":"12345",
+    "payer":"28349",
+    "amount": 10000,
+    "description": "trả tiền tao"
+}
+```
+
+**response (success)**
+```json
+{
+    "fieldCount": 0,
+    "affectedRows": 1,
+    "insertId": 3,
+    "serverStatus": 2,
+    "warningCount": 1,
+    "message": "",
+    "protocol41": true,
+    "changedRows": 0
+}
+```
+
 #### 1.5.2 Xem danh sách nợ
 
 #### 1.5.3 Huỷ nhắc nợ
