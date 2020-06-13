@@ -482,6 +482,52 @@ req.headers["x-access-token"] = accessToken;
 
 ### 2.1 Tạo tài khoản khách hàng
 
+POST - api/employee/add-customer
+
+**req.body**
+```json
+{
+        "username": "maichitho",
+        "fullname": "mai chi tho",
+        "email": "maichitho@gmail.com",
+        "password": "maichitho",
+        "phone":"040293482"
+    }
+```
+**response(success)**
+
+```json
+{
+    "db": {
+        "fieldCount": 0,
+        "affectedRows": 1,
+        "insertId": 0,
+        "serverStatus": 2,
+        "warningCount": 0,
+        "message": "",
+        "protocol41": true,
+        "changedRows": 0
+    },
+    "customer": {
+        "username": "maichitho",
+        "password": null,
+        "fullname": "MAI CHI THO",
+        "email": "maichitho@gmail.com",
+        "phone": "040293482"
+    },
+    "account": {
+        "0": {
+            "account_number": "752607562766",
+            "account_balance": "0",
+            "type": 0,
+            "customer_username": "maichitho",
+            "open_date": "0000-00-00 00:00:00",
+            "close_date": "0000-00-00 00:00:00"
+        }
+    }
+}
+```
+
 ### 2.2 Nạp tiền vào 1 tài-khoản bất kỳ
 
 ### 2.3 Xem lịch sử giao dịch của 1 tài khoản khách hàng
