@@ -326,7 +326,7 @@ req.headers["x-access-token"] = accessToken;
 **req.body**:
 ```json
 {
-    "OTP": "13123"
+    "otp": "13123"
 }
 ```
 
