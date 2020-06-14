@@ -157,7 +157,6 @@ Ví dụ
 
 | account_number | username  |
 | -------------- | --------- |
-| 12345          | hllu      |
 | 69324          | ngankhanh |
 | 98454          | hoangnhi  |
 | 82729          | admin     |
