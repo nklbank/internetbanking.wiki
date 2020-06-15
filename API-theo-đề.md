@@ -421,21 +421,19 @@ req.headers["x-access-token"] = accessToken;
 
 **response (success)**
 ```json
-[
-    {
-        "creditors": [
-            {
-                "id": 5,
-                "creditor": "69324",
-                "payer": "28349",
-                "amount": 10000,
-                "paid": 0,
-                "description": "trả tiền tao"
-            }
-        ],
-        "payers": []
-    }
-]
+{
+    "creditors": [
+        {
+            "id": 5,
+            "creditor": "69324",
+            "payer": "28349",
+            "amount": 10000,
+            "paid": 0,
+            "description": "trả tiền tao"
+        }
+    ],
+    "payers": []
+}
 ```
 
 #### 1.5.3 Huỷ nhắc nợ
