@@ -442,7 +442,7 @@ req.headers["x-access-token"] = accessToken;
 
 ### 1.6 Xem lịch sử giao dịch của 1 tài khoản
 #### 1.6.1 Giao dịch chuyển tiền
-GET- http://localhost:3000/api/customer/transactions/transfer
+GET- http://localhost:3000/api/customer/transactions/transfer?account_number="12345"
 
 **req.headers**:
 
@@ -450,12 +450,7 @@ GET- http://localhost:3000/api/customer/transactions/transfer
 req.headers["x-access-token"] = accessToken;
 ```
 
-**req.body**
-```json
-{
-   "account_number": 75675
-}
-```
+
 **response**
 ```js
 [
@@ -472,7 +467,7 @@ req.headers["x-access-token"] = accessToken;
 ]
 ```
 #### 1.6.2 Giao dịch nhận tiền
-GET- http://localhost:3000/api/customer/transactions/receiver
+GET- http://localhost:3000/api/customer/transactions/receiver?account_number="12345"
 
 **req.headers**:
 
@@ -480,12 +475,6 @@ GET- http://localhost:3000/api/customer/transactions/receiver
 req.headers["x-access-token"] = accessToken;
 ```
 
-**req.body**
-```json
-{
-   "account_number": 69324
-}
-```
 **response**
 ```js
 [
