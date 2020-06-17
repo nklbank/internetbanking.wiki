@@ -16,7 +16,7 @@
         - [1.5.3 Huỷ nhắc nợ](#153-huỷ-nhắc-nợ) 
         - [1.5.4 Thanh toán nhắc nợ](#154-thanh-toán-nhắc-nợ) 
     - [1.6 Xem lịch sử giao dịch của 1 tài khoản](#16-xem-lịch-sử-giao-dịch-của-1-tài-khoản) 
-    - [1.7 Đổi mật khẩu](#17-đổi-mật-khẩu) 
+    - [1.7 Đổi mật khẩu](#17-Đổi-mật-khẩu) 
     - [1.8 Quên mật khẩu](#18-quên-mật-khẩu)
 - [2. Phân hệ employee](#2-phân-hệ-employee) 
     - [2.1 Tạo tài khoản khách hàng](#21-tạo-tài-khoản-khách-hàng) 
