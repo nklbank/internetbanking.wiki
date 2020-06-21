@@ -580,5 +580,75 @@ POST - api/employee/add-customer
 ## 4. Phân hệ quản trị viên - administrator
 
 ### 4.1 Quản lý danh sách nhân viên
+#### 4.1.1 Thêm nhân viên 
+POST - api/admin/personnel
 
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+**req.body**
+```json
+{
+        "username": "luuadmin",
+        "fullname": "Hoang Luu",
+        "password": "luuadmin"
+        "email": "admin2@gmail.com",
+        "phone":"040293482",
+        "admin": "1", // không có thì mặc định là 0
+    }
+```
+**response(success)**
+```res.sendStatus(200)```
+```OK```
+### 4.1.2 Xem danh sách nhân viên
+GET- api/admin/personnel
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**response(success)**
+```json
+[
+    {
+        "id": 1,
+        "fullname": "NGUYEN NGUYEN HOANG LUU",
+        "username": "luuadmin1",
+        "password": "$2a$08$82X7Qkqrx1p/ArQCNtJsPOdFHGVn2V4hprZ7FA9MluOjirH2k0rIC",
+        "email": "luuhoang2231@gmail.com",
+        "phone": "08382633577",
+        "admin": 1
+    },
+    {
+        "id": 7,
+        "fullname": "NGUYEN HOANG HOANG LUU",
+        "username": "luuadmin3",
+        "password": "$2a$08$xFlpa/rODnhAXvTNtxjbFurHHfMlFiMr7IV9l8uqnF8vFvaF8s.Ci",
+        "email": "luuhoang2231@gmail.com",
+        "phone": "08382633577",
+        "admin": 0
+    },
+    {
+        "id": 8,
+        "fullname": "NGUYEN HOANG HOANG LUU",
+        "username": "luuadmin2",
+        "password": "$2a$08$Gj7iIIevQGoaHDCzhUgfS.7q5Jug6UXyEH8o3W3ZGrQtci504Uo8e",
+        "email": "luuhoang2231@gmail.com",
+        "phone": "08382633577",
+        "admin": 0
+    }
+]
+```
 ### 4.2 Xem danh sách giao dịch trong tháng với các ngân hàng khác
+#### 4.2.1.a Đăng nhập 
+  POST -  api/auth/personnel
+**req.body**
+```json
+{
+   "username": "luuadmin2",
+   "password": "luuadmin2"
+}```
