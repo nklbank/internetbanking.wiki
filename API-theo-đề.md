@@ -585,8 +585,8 @@ POST - /api/employee/intrabank-deposit
 ```
 **response fail**
 ```js
+res.status(401).json({ msg: "Account not existed" })
 throw new createError(401, 'Draw transaction failed')
-
 throw new createError(401, 'Draw money failed')
 ```
 
