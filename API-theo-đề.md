@@ -585,7 +585,29 @@ POST - api/employee/add-customer
 ```
 
 ### 2.2 Nạp tiền vào 1 tài-khoản bất kỳ
+POST - /api/employee/intrabank-deposit
 
+**req.body**
+```json
+{
+    "receiver": "282543697473",
+    "amount": 20000
+}
+```
+**response fail**
+```js
+throw new createError(401, 'Draw transaction failed')
+
+throw new createError(401, 'Draw money failed')
+```
+
+**response success** (current balance increased)
+```json
+{
+    "account_number": "282543697473",
+    "account_balance": "100000"
+}
+```
 ### 2.3 Xem lịch sử giao dịch của 1 tài khoản khách hàng
 
 ## 4. Phân hệ quản trị viên - administrator
