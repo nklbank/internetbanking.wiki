@@ -598,7 +598,81 @@ throw new createError(401, 'Draw money failed')
 }
 ```
 ### 2.3 Xem lịch sử giao dịch của 1 tài khoản khách hàng
+#### Xem lịch sử nhận tiền (tự nộp tiền & được người khác chuyển tiền)
+GET - api/employee/history-deposit/:account
 
+**res.json**
+```json
+[
+    {
+        "id": 143,
+        "depositor": "82729",
+        "receiver": "93454",
+        "partner_bank": "nklbank",
+        "amount": "100000",
+        "note": "test",
+        "charge_include": 1,
+        "timestamp": "2020-06-17T08:30:52.000Z",
+        "keyID": null,
+        "pay_debt": -1
+    }
+]
+```
+
+#### Xem lịch sử chuyển tiền (khong bao gom thanh toan no)
+GET - api/employee/history-transfer/:account
+
+**response**
+```json
+[
+    {
+        "id": 178,
+        "depositor": "28349",
+        "receiver": "752607562766",
+        "partner_bank": "nklbank",
+        "amount": "10000",
+        "note": "test nua",
+        "charge_include": 0,
+        "timestamp": "2020-06-18T03:53:22.000Z",
+        "keyID": null,
+        "pay_debt": -1
+    },
+    {
+        "id": 177,
+        "depositor": "28349",
+        "receiver": "752607562766",
+        "partner_bank": "nklbank",
+        "amount": "10000",
+        "note": "test",
+        "charge_include": 0,
+        "timestamp": "2020-06-18T03:50:40.000Z",
+        "keyID": null,
+        "pay_debt": -1
+    }
+]
+```
+
+#### Xem lịch sử thanh toán nợ (mình thanh toán nợ của mình)
+GET - api/employee/history-paydebt/:account
+
+**response**
+```json
+[
+    {
+        "id": 176,
+        "depositor": "28349",
+        "receiver": "752607562766",
+        "partner_bank": "nklbank",
+        "amount": "10000",
+        "note": "nhi test",
+        "charge_include": 1,
+        "timestamp": "2020-06-18T03:47:45.000Z",
+        "keyID": null,
+        "pay_debt": 5   // this is `id` in table `debt`
+    }
+]
+
+```
 ## 4. Phân hệ quản trị viên - administrator
 
 ### 4.1 Quản lý danh sách nhân viên
@@ -615,7 +689,7 @@ req.headers["x-access-token"] = accessToken;
 {
         "username": "luuadmin",
         "fullname": "Hoang Luu",
-        "password": "luuadmin"
+        "password": "luuadmin",
         "email": "admin2@gmail.com",
         "phone":"040293482",
         "admin": "1", // không có thì mặc định là 0
