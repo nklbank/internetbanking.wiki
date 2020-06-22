@@ -16,7 +16,7 @@
         - [1.5.3 Huỷ nhắc nợ](#153-huỷ-nhắc-nợ) 
         - [1.5.4 Thanh toán nhắc nợ](#154-thanh-toán-nhắc-nợ) 
     - [1.6 Xem lịch sử giao dịch của 1 tài khoản](#16-xem-lịch-sử-giao-dịch-của-1-tài-khoản) 
-    - [1.7 Đổi mật khẩu](#17-đổi-mật-khẩu) 
+    - [1.7 Đổi mật khẩu](#17-Đổi-mật-khẩu) 
     - [1.8 Quên mật khẩu](#18-quên-mật-khẩu)
 - [2. Phân hệ employee](#2-phân-hệ-employee) 
     - [2.1 Tạo tài khoản khách hàng](#21-tạo-tài-khoản-khách-hàng) 
@@ -442,7 +442,7 @@ req.headers["x-access-token"] = accessToken;
 
 ### 1.6 Xem lịch sử giao dịch của 1 tài khoản
 #### 1.6.1 Giao dịch chuyển tiền
-GET- http://localhost:3000/api/customer/transactions/transfer
+GET- http://localhost:3000/api/customer/transactions/transfer?account_number="12345"
 
 **req.headers**:
 
@@ -450,12 +450,7 @@ GET- http://localhost:3000/api/customer/transactions/transfer
 req.headers["x-access-token"] = accessToken;
 ```
 
-**req.body**
-```json
-{
-   "account_number": 75675
-}
-```
+
 **response**
 ```js
 [
@@ -472,7 +467,7 @@ req.headers["x-access-token"] = accessToken;
 ]
 ```
 #### 1.6.2 Giao dịch nhận tiền
-GET- http://localhost:3000/api/customer/transactions/receiver
+GET- http://localhost:3000/api/customer/transactions/receiver?account_number="12345"
 
 **req.headers**:
 
@@ -480,12 +475,6 @@ GET- http://localhost:3000/api/customer/transactions/receiver
 req.headers["x-access-token"] = accessToken;
 ```
 
-**req.body**
-```json
-{
-   "account_number": 69324
-}
-```
 **response**
 ```js
 [
@@ -613,5 +602,75 @@ throw new createError(401, 'Draw money failed')
 ## 4. Phân hệ quản trị viên - administrator
 
 ### 4.1 Quản lý danh sách nhân viên
+#### 4.1.1 Thêm nhân viên 
+POST - api/admin/personnel
 
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+**req.body**
+```json
+{
+        "username": "luuadmin",
+        "fullname": "Hoang Luu",
+        "password": "luuadmin"
+        "email": "admin2@gmail.com",
+        "phone":"040293482",
+        "admin": "1", // không có thì mặc định là 0
+    }
+```
+**response(success)**
+```res.sendStatus(200)```
+```OK```
+### 4.1.2 Xem danh sách nhân viên
+GET- api/admin/personnel
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**response(success)**
+```json
+[
+    {
+        "id": 1,
+        "fullname": "NGUYEN NGUYEN HOANG LUU",
+        "username": "luuadmin1",
+        "password": "$2a$08$82X7Qkqrx1p/ArQCNtJsPOdFHGVn2V4hprZ7FA9MluOjirH2k0rIC",
+        "email": "luuhoang2231@gmail.com",
+        "phone": "08382633577",
+        "admin": 1
+    },
+    {
+        "id": 7,
+        "fullname": "NGUYEN HOANG HOANG LUU",
+        "username": "luuadmin3",
+        "password": "$2a$08$xFlpa/rODnhAXvTNtxjbFurHHfMlFiMr7IV9l8uqnF8vFvaF8s.Ci",
+        "email": "luuhoang2231@gmail.com",
+        "phone": "08382633577",
+        "admin": 0
+    },
+    {
+        "id": 8,
+        "fullname": "NGUYEN HOANG HOANG LUU",
+        "username": "luuadmin2",
+        "password": "$2a$08$Gj7iIIevQGoaHDCzhUgfS.7q5Jug6UXyEH8o3W3ZGrQtci504Uo8e",
+        "email": "luuhoang2231@gmail.com",
+        "phone": "08382633577",
+        "admin": 0
+    }
+]
+```
 ### 4.2 Xem danh sách giao dịch trong tháng với các ngân hàng khác
+#### 4.2.1.a Đăng nhập 
+  POST -  api/auth/personnel
+**req.body**
+```json
+{
+   "username": "luuadmin2",
+   "password": "luuadmin2"
+}```
