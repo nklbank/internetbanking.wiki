@@ -739,6 +739,18 @@ req.headers["x-access-token"] = accessToken;
     }
 ]
 ```
+#### 4.1.3 Xóa nhân viên 
+DELETE- api/admin/personnel/{id}
+
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**response(success)**
+```OK```
+
 ### 4.2 Xem danh sách giao dịch trong tháng với các ngân hàng khác
 #### 4.2.1.a Đăng nhập 
   POST -  api/auth/personnel
@@ -748,3 +760,45 @@ req.headers["x-access-token"] = accessToken;
    "username": "luuadmin2",
    "password": "luuadmin2"
 }```
+#### 4.2 Xem danh sách giao dịch với ngân hàng khác theo ngày 
+GET- api/admin/transactions/filter
+**req.query**:
+```json 
+"from": DateString
+"to": DateString
+```
+**req.headers**:
+
+```js
+req.headers["x-access-token"] = accessToken;
+```
+
+**response(success)**
+```json
+[
+    {
+        "id": 100,
+        "depositor": "3234",
+        "receiver": "23424",
+        "partner_bank": "nklbank",
+        "amount": "2001",
+        "note": "thanks for helping me out",
+        "charge_include": 1,
+        "timestamp": "2020-06-12T16:11:15.000Z",
+        "keyID": "ebf559b848f3067d",
+        "pay_debt": -1
+    },
+    {
+        "id": 102,
+        "depositor": "69324",
+        "receiver": "23424",
+        "partner_bank": "nklbank",
+        "amount": "20000",
+        "note": "NGAN KHANH tra tien",
+        "charge_include": 1,
+        "timestamp": "2020-06-13T01:27:43.000Z",
+        "keyID": null,
+        "pay_debt": -1
+    },
+...
+```
