@@ -29,25 +29,20 @@
 ## 1. Phân hệ customer
 
 ### 1.1 Đăng nhập
+POST - /api/auth
 
-POST - http://localhost:3000/api/auth
+#### Parameters
+Name | Type | In | Description
+---- | ---- | -- | -----------
+username | string | body |
+password | string | body |
 
-**req.headers**: none
 
-**req.body**:
-
-```js
-const { username, password } = req.body;
-```
-
-**response (succeed)**
-
+#### Default response
 ```js
 res.status(200).json({ accessToken, refreshToken });
 ```
-
-Ví dụ
-
+##### Example
 ```json
 {
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Im5nYW5raGFuaCIsImlhdCI6MTU5MTYwOTkxNCwiZXhwIjoxNTkxNjEwNTE0fQ.0qErq3xIwbWKXWn_Dl7ueowfpN51VNr0YyipXIfI4aY",
@@ -55,12 +50,12 @@ Ví dụ
 }
 ```
 
-**response (fail)**
+#### Fail response
 
 ```js
-res.status(403).send("Wrong username.");
-res.status(403).send("Wrong password.");
-res.status(401).send(error.message); // lỗi trong quá trình query
+res.status(403).json({data: "Wrong username"});
+res.status(403).json({data: "Wrong password"});
+res.status(401).json({data: error.message}); // lỗi trong quá trình query
 ```
 
 ### 1.0 Xem thông tin cá nhân
